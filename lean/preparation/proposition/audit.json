@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For distinct spaces of equal positive dimension, independently choosing output coordinates can avoid the identity matrix. A zero-dimensional output has zero error.",
+      "clause": "spaces-and-quantity",
+      "conclusion": "The final distance comparison takes place in the output space, and its distinguished point is the image of the regularizer.",
+      "definitions": "The three real Euclidean spaces carry their usual Hilbert norms. The transported identity uses exactly the canonical identification at equal dimension.",
+      "dependencies": "Theorem Two on page six supplies the finite-dimensional Hilbert setting. The heading of Question Three on page thirteen excludes the identity.",
+      "hypotheses": "The identity exclusion concerns the quantity of interest. A common orthonormal basis represents the source and target when they are the same space.",
+      "nonvacuity": "For example, a nonzero map from a two-dimensional input to a one-dimensional output automatically meets the identity exclusion.",
+      "quantifiers": "Every natural source, observation and output dimension is permitted. The linear maps and observation datum are universally quantified.",
+      "scope_and_credit": "Foucart and Liao explicitly pose the real linear-image question. Their previous full-estimation result has identity quantity of interest.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vectors at equality in either bound are admitted. A singleton feasible set is allowed, and no strict feasibility condition appears.",
+      "clause": "common-bound-and-consistency",
+      "conclusion": "The set used in the conclusion is precisely the image of the consistent vectors through the quantity of interest.",
+      "definitions": "The feasible set is the model set intersected with the inverse image of the noise ball under the observation residual map.",
+      "dependencies": "Section Two defines the noisy consistency set. Equation Twenty-Five uses one bound, and Theorem Two imposes the joint-kernel condition.",
+      "hypotheses": "The joint kernel is trivial and there is at least one consistent observation vector. The common bound is strictly positive.",
+      "nonvacuity": "With zero data and any positive bound the zero vector is consistent. Finite-dimensional injectivity of the stacked map makes the feasible set bounded.",
+      "quantifiers": "For each observation datum and positive real common bound, the target uses every vector in the intersection of the two consistency constraints.",
+      "scope_and_credit": "This specialization uses the noise norm and model operator of Question Three. It allows arbitrary model and observation operators satisfying the joint-kernel condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either scalar weight may vanish. Domination then forces the quantity of interest to vanish on the kernel of the remaining weighted map.",
+      "clause": "semidefinite-domination",
+      "conclusion": "The first semidefinite constraint requires the weighted sum of model and observation squared norms to bound the squared output norm.",
+      "definitions": "Testing the quadratic form of the difference operator is equivalent to domination in the positive semidefinite order.",
+      "dependencies": "The first constraint is the one in Equation Twelve on page six, with the model map specialized and the noise map set to the identity.",
+      "hypotheses": "The adjoints are taken with the real Hilbert inner products. The noise weighting operator specializes to the identity.",
+      "nonvacuity": "Taking the model operator to be the identity can make domination hold by choosing a sufficiently large model weight.",
+      "quantifiers": "Both scalar weights are nonnegative and the domination is required on every vector in the source space.",
+      "scope_and_credit": "The first constraint comes from Foucart and Liao’s general relaxation and still controls the output variation when the regularizer is nonunique.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block may be singular. Evaluation at the zero source vector forces the slack to be nonnegative without a separate sign assumption.",
+      "clause": "semidefinite-block",
+      "conclusion": "The quadratic test is equivalent to nonnegativity of the entire real self-adjoint block, including its scalar diagonal entry.",
+      "definitions": "Expanding the shifted data norm gives the positive mixed term twice the observation weight times the scalar times the observation and data inner product. The extra data-square term cancels.",
+      "dependencies": "The block is the second constraint in Equation Twelve. The form identity uses the real Hilbert inner product and applies without an inverse.",
+      "hypotheses": "The second semidefinite constraint uses the same weights as the first, and the data vector in the two adjoint off-diagonal entries is the fixed observation.",
+      "nonvacuity": "At zero data and zero slack the block constraint holds as soon as the two quadratic weights are nonnegative.",
+      "quantifiers": "For any trial weights and slack, test the block constraint on every source vector and real scalar.",
+      "scope_and_credit": "This is the block defining the authors’ relaxation for linear quantities of interest, including boundary weights allowed by the printed program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied minima are covered. If the infimum is unattained, there is no triple invoking the claim about the returned regularizer.",
+      "clause": "semidefinite-minimum",
+      "conclusion": "The candidate weights come from a triple whose objective is no greater than that of any feasible triple.",
+      "definitions": "The objective is the sum of the model weight times the common squared bound, the observation weight times the common squared bound less the squared data norm, and the slack.",
+      "dependencies": "Equation Twelve gives the objective and decision variables. Equation Twenty-Five identifies the two error bounds.",
+      "hypotheses": "The hypotheses include both semidefinite constraints and nonnegative weights for each feasible trial. The slack is a real decision variable.",
+      "nonvacuity": "On the real line with identity model, zero observation and data, negative identity quantity, and unit bound, model weight one, observation weight zero and slack zero attain the minimum.",
+      "quantifiers": "Take each feasible triple attaining the minimum, and compare its objective with every feasible trial triple.",
+      "scope_and_credit": "The registered candidate uses the optimal weights chosen by Theorem Two. The second question instead asks for a regularization parameter in the open unit interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Least squares may have nonunique minimizers. Their differences vanish under the weighted maps, so the first semidefinite constraint makes their images identical.",
+      "clause": "regularization-minimum",
+      "conclusion": "The point tested for center optimality is the image of this minimizing vector under the quantity of interest.",
+      "definitions": "The minimized function is the sum of the model penalty and the observation-residual penalty, both squared and weighted by the optimal weights.",
+      "dependencies": "Equation Fourteen on page seven defines the regularizer using the weights obtained from Equation Twelve.",
+      "hypotheses": "The vector minimizes over the entire source space. The consistency inequalities constrain the set to be enclosed, while the regularizer itself comes from the unconstrained program.",
+      "nonvacuity": "The weighted objective is a finite-dimensional least squares problem with a closed linear range, so it attains a minimum for nonnegative weights.",
+      "quantifiers": "For every optimal triple, the target takes every minimizing vector and tests its objective against every vector of the source space.",
+      "scope_and_credit": "The chosen regularizer is the one named in the authors’ explicit Question Three guess. Its use here includes the boundary weights in their program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative radii give a false antecedent on the nonempty set. Zero radius is allowed and uses the same comparison.",
+      "clause": "center-optimality",
+      "conclusion": "If the competitor encloses the image set at a given radius, the candidate encloses it at that same radius. This is equivalent to the candidate having least worst-case distance.",
+      "definitions": "For each center the supremum is the least uniform bound on distances to the image of the feasible set. The finite supremum is itself a uniform bound.",
+      "dependencies": "Section Two gives the comparison over the entire output space. Question Three asks for equality with the true center in the real setting.",
+      "hypotheses": "The feasible set is nonempty and bounded, and the candidate comes from an optimal semidefinite triple and a minimizing regularizer.",
+      "nonvacuity": "The feasible set is compact by the joint-kernel bound and closed norm inequalities. The output distances have finite suprema for every competitor.",
+      "quantifiers": "Every competing center in the output Hilbert space and every real enclosing bound for that center is used in the comparison.",
+      "scope_and_credit": "Foucart and Liao give the relaxation bound in Theorem Two and discuss complex exactness in its proof. The explicit real optimality guess is the frozen proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c3eb389b27da7a2e82ce066eb7ca4208648bab63fbb1871aa1e27f716126e1c",
+  "repository": "lean4human/L4H-20261211-142643-2826-FoucartLiaoChebyshevCentersOfLinearImages",
+  "reviewer_operation": "site-review-tH6GqT_RsZDZlh7Kq2L6DoFS5cdx2zdarWOyl_FpZ_U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewed source is the explicit real conjecture at the end of Question Three, read with the noisy Chebyshev-center definition in Section Two, Theorem Two in Section Three and the common bound in Equation Twenty-Five. The frozen manuscript and Lean target cover the spaces, linear maps, identity exclusion, common kernel, consistent data, both semidefinite inequalities, attained optimal weights, regularizer and universal comparison with output-space centers. The paper’s separate full-estimation and near-optimality questions have their own statements and scope.",
+  "source_digest": "861286e6c221a514cc0d64ee63942b7998e1a3a9f97e63dd073ceea7b8c666f5",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "猜想询问半定松弛产生的候选中心对实线性待估量是否达到局部最优。其范围包含作者指出的模型算子为正交投影且观测行向量正交归一的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The norm bounds are weak, the common bound is positive, and either weight may be zero. Multiple optimizing triples are allowed. A minimizing regularizer can have different representatives with the same output image.",
+        "correspondence": {
+          "conclusion": "The image of any corresponding regularization minimizer has worst-case output distance no greater than that of any competing point in the output space.",
+          "correspondence": "Orthonormal coordinates preserve all norms. The quadratic forms encode semidefinite order, and comparison with every enclosing radius expresses minimization of the supremal distance.",
+          "definitions": "Section Two supplies the local minimax definition. Theorem Two supplies the semidefinite constraints, objective and regularizer, specialized using the common bound in Equation Twenty-Five.",
+          "hypotheses": "The source and output spaces are finite-dimensional real Hilbert spaces. The model and observation have trivial common kernel, the shared error bound is positive, and the observation is consistent.",
+          "reviewer": "site-review-tH6GqT_RsZDZlh7Kq2L6DoFS5cdx2zdarWOyl_FpZ_U",
+          "scope": "The broader question seeks the Chebyshev center for a nonidentity quantity of interest. The frozen proposition covers the independently stated exactness guess that follows it.",
+          "source_statement": "The explicit guess in Question Three, on page thirteen of the first preprint, identifies the real Chebyshev center with the image of the regularizer obtained from Theorem Two."
+        },
+        "dependencies": "The statement uses Mathlib’s real Euclidean spaces, norms and linear maps. The positive semidefinite conditions and the consistency and minimization predicates are expressed directly.",
+        "domains": "The source, observation and output dimensions range independently over natural numbers. The observation lies in its Euclidean data space, and center comparisons range over the whole real Euclidean output space.",
+        "evidence": {
+          "audit_sha256": "da2ff72937efb4a883c7f49bfd693e21f9cbf90c779a132922ed5a13a439e17c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c3eb389b27da7a2e82ce066eb7ca4208648bab63fbb1871aa1e27f716126e1c"
+        },
+        "nonvacuity": "The target is conditional on attainment as the conjecture refers to a returned solution. There are admissible attained instances, for example the real line with unit bound, identity model, zero observations and negative identity quantity.",
+        "preparer": "site-publication-dc06c5fbd6bcb95516f2221ba0076dec8b27495a",
+        "reviewer": "site-review-tH6GqT_RsZDZlh7Kq2L6DoFS5cdx2zdarWOyl_FpZ_U",
+        "source_sha256": "861286e6c221a514cc0d64ee63942b7998e1a3a9f97e63dd073ceea7b8c666f5",
+        "target_digest": "5d46ddb575d541239fc8feb96e59c80ad2d93f29c54304e8f53e7afbb94b421d"
+      },
       "source": {
         "authors": [
           "Simon Foucart",
@@ -35,7 +59,7 @@
         "revision": "dc06c5fbd6bcb95516f2221ba0076dec8b27495a",
         "sha256": "861286e6c221a514cc0d64ee63942b7998e1a3a9f97e63dd073ceea7b8c666f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d46ddb575d541239fc8feb96e59c80ad2d93f29c54304e8f53e7afbb94b421d"
     }
   }
