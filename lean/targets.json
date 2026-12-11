@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142643-2826-FoucartLiaoChebyshevCentersOfLinearImages",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(c_0,d_0,t_0)$ be any optimal triple of the semidefinite program in Theorem Two, specialized to the common bound and the identity map on the noise space.\n\n$$\n\\begin{aligned}\n\\underset{c,d\\ge0,\\ t\\in\\mathbb R}{\\operatorname{minimize}}\\quad\n & c\\varepsilon^2+d\\bigl(\\varepsilon^2-\\|y\\|_2^2\\bigr)+t\\\\\n\\text{subject to}\\quad\n & cP^*P+d\\Lambda^*\\Lambda\\succeq Q^*Q,\\\\\n & \\begin{pmatrix}\n cP^*P+d\\Lambda^*\\Lambda & d\\Lambda^*y\\\\\n dy^*\\Lambda & t\n \\end{pmatrix}\\succeq0 .\n\\end{aligned}\n$$\n\nChoose any minimizer of the corresponding regularization problem.\n\n$$\nf_0\\in\\underset{f\\in H}{\\operatorname{argmin}}\\,\n\\bigl(c_0\\|Pf\\|_H^2+d_0\\|y-\\Lambda f\\|_2^2\\bigr).\n$$\n\nIs $Qf_0$ always the Chebyshev center of $Q(C)$ in $Z$? Equivalently, does the following inequality hold?\n\n$$\n\\sup_{f\\in C}\\|Qf-Qf_0\\|_Z \\ \\le\\\n\\sup_{f\\in C}\\|Qf-z\\|_Z\n\\qquad\\text{for every }z\\in Z\\,?\n$$",
+          "title": "Foucart and Liao’s conjecture on Chebyshev centers of linear images",
+          "value": "The conjecture asks whether the center prescribed by the semidefinite relaxation is locally optimal for linear quantities of interest with real scalar field. It includes the orthogonal projection and orthonormal observation rows described by the authors."
+        },
+        "zh": {
+          "statement": "将定理二的半定规划专门化到共同界及噪声空间上的恒等映射。设 $(c_0,d_0,t_0)$ 是该规划的任意最优解。\n\n$$\n\\begin{aligned}\n\\underset{c,d\\ge0,\\ t\\in\\mathbb R}{\\operatorname{min}}\\quad\n & c\\varepsilon^2+d\\bigl(\\varepsilon^2-\\|y\\|_2^2\\bigr)+t\\\\\n\\text{s.t.}\\quad\n & cP^*P+d\\Lambda^*\\Lambda\\succeq Q^*Q,\\\\\n & \\begin{pmatrix}\n cP^*P+d\\Lambda^*\\Lambda & d\\Lambda^*y\\\\\n dy^*\\Lambda & t\n \\end{pmatrix}\\succeq0 .\n\\end{aligned}\n$$\n\n取相应正则化问题的任意极小点。\n\n$$\nf_0\\in\\underset{f\\in H}{\\operatorname{argmin}}\\,\n\\bigl(c_0\\|Pf\\|_H^2+d_0\\|y-\\Lambda f\\|_2^2\\bigr).\n$$\n\n$Qf_0$ 是否总是 $Q(C)$ 在 $Z$ 中的切比雪夫中心？等价地，下面的不等式是否成立？\n\n$$\n\\sup_{f\\in C}\\|Qf-Qf_0\\|_Z \\ \\le\\\n\\sup_{f\\in C}\\|Qf-z\\|_Z\n\\qquad(\\forall z\\in Z)\\,?\n$$",
+          "title": "Foucart 与 Liao 关于线性像切比雪夫中心的猜想",
+          "value": "猜想询问半定松弛产生的候选中心对实线性待估量是否达到局部最优。其范围包含作者指出的模型算子为正交投影且观测行向量正交归一的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Simon Foucart",
+          "Chunyang Liao"
+        ],
+        "locator": "Preprint Section Five, Question Three and Equation Twenty-Five, page thirteen. See Theorem Two and Equations Twelve through Fourteen on pages six and seven for the semidefinite program and candidate.",
+        "path": "README.md",
+        "prior_credit": "Foucart and Liao pose the real linear-image conjecture and prove the relaxation bound. They credit Beck and Eldar for the earlier full-estimation approach and explain the complex linear-image case by exactness of the S-procedure.",
+        "revision": "dc06c5fbd6bcb95516f2221ba0076dec8b27495a",
+        "sha256": "861286e6c221a514cc0d64ee63942b7998e1a3a9f97e63dd073ceea7b8c666f5"
+      },
+      "state": "preparing",
+      "target_digest": "5d46ddb575d541239fc8feb96e59c80ad2d93f29c54304e8f53e7afbb94b421d"
+    }
+  }
 }
