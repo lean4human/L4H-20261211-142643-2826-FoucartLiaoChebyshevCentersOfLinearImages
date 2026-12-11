@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ and $Z$ be finite-dimensional real Hilbert spaces. For any observation dimension $m$, let $P:H\\to H$, $\\Lambda:H\\to\\mathbb R^m$, and $Q:H\\to Z$ be linear, with $Q\\ne\\mathrm{Id}_H$ and $\\ker P\\cap\\ker\\Lambda=\\{0\\}$. The identity exclusion applies when $Z=H$.",
+      "id": "spaces-and-quantity",
+      "lean_fragment": "  ∀ (n m k : ℕ),\n    let H := EuclideanSpace ℝ (Fin n)\n    let Y := EuclideanSpace ℝ (Fin m)\n    let Z := EuclideanSpace ℝ (Fin k)\n    ∀ (P : H →ₗ[ℝ] H) (Λ : H →ₗ[ℝ] Y) (Q : H →ₗ[ℝ] Z)\n      (y : Y) (ε : ℝ),\n      (∀ h : n = k,\n        Q ≠ cast (congrArg (fun j : ℕ => H →ₗ[ℝ] EuclideanSpace ℝ (Fin j)) h)\n          (LinearMap.id : H →ₗ[ℝ] H)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any datum $y\\in\\mathbb R^m$ and common bound $\\varepsilon>0$, suppose that\n$$\nC=\\{f\\in H:\\|Pf\\|_H\\le\\varepsilon,\\ \\|y-\\Lambda f\\|_2\\le\\varepsilon\\}\n$$\nis nonempty.",
+      "id": "common-bound-and-consistency",
+      "lean_fragment": "      0 < ε →\n      (∀ u : H, P u = 0 → Λ u = 0 → u = 0) →\n      let C : Set H := {f | ‖P f‖ ≤ ε ∧ ‖y - Λ f‖ ≤ ε}\n      C.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\underset{c,d\\ge0,\\ t\\in\\mathbb R}{\\operatorname{minimize}}\\quad\n & c\\varepsilon^2+d\\bigl(\\varepsilon^2-\\|y\\|_2^2\\bigr)+t\\\\\n\\text{subject to}\\quad\n & cP^*P+d\\Lambda^*\\Lambda\\succeq Q^*Q,",
+      "id": "semidefinite-domination",
+      "lean_fragment": "      let sdpFeasible : ℝ → ℝ → ℝ → Prop := fun c d t =>\n        0 ≤ c ∧ 0 ≤ d ∧\n          (∀ h : H, ‖Q h‖ ^ 2 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h‖ ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{pmatrix}\n cP^*P+d\\Lambda^*\\Lambda & d\\Lambda^*y\\\\\n dy^*\\Lambda & t\n \\end{pmatrix}\\succeq0 .",
+      "id": "semidefinite-block",
+      "lean_fragment": "          (∀ (h : H) (s : ℝ),\n            0 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h + s • y‖ ^ 2 +\n              (t - d * ‖y‖ ^ 2) * s ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(c_0,d_0,t_0)$ be any optimal triple of the semidefinite program in Theorem Two, specialized to the common bound and the identity map on the noise space.\n\n$$\n\\begin{aligned}\n\\underset{c,d\\ge0,\\ t\\in\\mathbb R}{\\operatorname{minimize}}\\quad\n & c\\varepsilon^2+d\\bigl(\\varepsilon^2-\\|y\\|_2^2\\bigr)+t",
+      "id": "semidefinite-minimum",
+      "lean_fragment": "      let sdpObjective : ℝ → ℝ → ℝ → ℝ := fun c d t =>\n        c * ε ^ 2 + d * (ε ^ 2 - ‖y‖ ^ 2) + t\n      ∀ (c d t : ℝ),\n        sdpFeasible c d t →\n        (∀ c₀ d₀ t₀, sdpFeasible c₀ d₀ t₀ →\n          sdpObjective c d t ≤ sdpObjective c₀ d₀ t₀) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose any minimizer of the corresponding regularization problem.\n\n$$\nf_0\\in\\underset{f\\in H}{\\operatorname{argmin}}\\,\n\\bigl(c_0\\|Pf\\|_H^2+d_0\\|y-\\Lambda f\\|_2^2\\bigr).\n$$",
+      "id": "regularization-minimum",
+      "lean_fragment": "        ∀ f₀ : H,\n          (∀ f : H, c * ‖P f₀‖ ^ 2 + d * ‖y - Λ f₀‖ ^ 2 ≤\n            c * ‖P f‖ ^ 2 + d * ‖y - Λ f‖ ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $Qf_0$ always the Chebyshev center of $Q(C)$ in $Z$? Equivalently, does the following inequality hold?\n\n$$\n\\sup_{f\\in C}\\|Qf-Qf_0\\|_Z \\ \\le\\\n\\sup_{f\\in C}\\|Qf-z\\|_Z\n\\qquad\\text{for every }z\\in Z\\,?\n$$",
+      "id": "center-optimality",
+      "lean_fragment": "          ∀ (z : Z) (r : ℝ),\n            (∀ f ∈ C, ‖Q f - z‖ ≤ r) →\n            ∀ f ∈ C, ‖Q f - Q f₀‖ ≤ r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc06c5fbd6bcb95516f2221ba0076dec8b27495a",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks whether the image of a weighted least squares minimizer gives the true Chebyshev center in the real setting whenever its weights come from an attained optimum of the authors’ semidefinite relaxation.",
+      "credit": "Simon Foucart and Chunyang Liao pose this conjecture and derive the relaxation bound. They explain the complex case using exactness of the S-procedure and credit Amir Beck and Yonina Eldar for the earlier treatment of full estimation.",
+      "motivation": "Noisy measurements and a model bound leave a set of possible signals. To estimate a linear quantity of interest, one seeks the center of the smallest ball containing all of its possible values.",
+      "statement": "Let $(c_0,d_0,t_0)$ be any optimal triple of the semidefinite program in Theorem Two, specialized to the common bound and the identity map on the noise space.\n\n$$\n\\begin{aligned}\n\\underset{c,d\\ge0,\\ t\\in\\mathbb R}{\\operatorname{minimize}}\\quad\n & c\\varepsilon^2+d\\bigl(\\varepsilon^2-\\|y\\|_2^2\\bigr)+t\\\\\n\\text{subject to}\\quad\n & cP^*P+d\\Lambda^*\\Lambda\\succeq Q^*Q,\\\\\n & \\begin{pmatrix}\n cP^*P+d\\Lambda^*\\Lambda & d\\Lambda^*y\\\\\n dy^*\\Lambda & t\n \\end{pmatrix}\\succeq0 .\n\\end{aligned}\n$$\n\nChoose any minimizer of the corresponding regularization problem.\n\n$$\nf_0\\in\\underset{f\\in H}{\\operatorname{argmin}}\\,\n\\bigl(c_0\\|Pf\\|_H^2+d_0\\|y-\\Lambda f\\|_2^2\\bigr).\n$$\n\nIs $Qf_0$ always the Chebyshev center of $Q(C)$ in $Z$? Equivalently, does the following inequality hold?\n\n$$\n\\sup_{f\\in C}\\|Qf-Qf_0\\|_Z \\ \\le\\\n\\sup_{f\\in C}\\|Qf-z\\|_Z\n\\qquad\\text{for every }z\\in Z\\,?\n$$",
+      "title": "Foucart and Liao’s conjecture on Chebyshev centers of linear images"
+    },
+    "zh": {
+      "contribution": "猜想询问实数情形下，当正则化权重来自论文半定松弛所取到的最优解时，加权最小二乘极小点的线性像是否总是真正的切比雪夫中心。",
+      "credit": "西蒙·富卡特和廖春阳提出该猜想并导出半定松弛的上界。他们利用两约束二次型松弛的精确性解释复数情形，并将较早的全估计方法归功于阿米尔·贝克和约妮娜·埃尔达。",
+      "motivation": "带噪观测与模型界共同确定可行信号集。为了估计给定的线性待估量，要找到能够包围全部可能取值的最小球的球心。",
+      "statement": "将定理二的半定规划专门化到共同界及噪声空间上的恒等映射。设 $(c_0,d_0,t_0)$ 是该规划的任意最优解。\n\n$$\n\\begin{aligned}\n\\underset{c,d\\ge0,\\ t\\in\\mathbb R}{\\operatorname{min}}\\quad\n & c\\varepsilon^2+d\\bigl(\\varepsilon^2-\\|y\\|_2^2\\bigr)+t\\\\\n\\text{s.t.}\\quad\n & cP^*P+d\\Lambda^*\\Lambda\\succeq Q^*Q,\\\\\n & \\begin{pmatrix}\n cP^*P+d\\Lambda^*\\Lambda & d\\Lambda^*y\\\\\n dy^*\\Lambda & t\n \\end{pmatrix}\\succeq0 .\n\\end{aligned}\n$$\n\n取相应正则化问题的任意极小点。\n\n$$\nf_0\\in\\underset{f\\in H}{\\operatorname{argmin}}\\,\n\\bigl(c_0\\|Pf\\|_H^2+d_0\\|y-\\Lambda f\\|_2^2\\bigr).\n$$\n\n$Qf_0$ 是否总是 $Q(C)$ 在 $Z$ 中的切比雪夫中心？等价地，下面的不等式是否成立？\n\n$$\n\\sup_{f\\in C}\\|Qf-Qf_0\\|_Z \\ \\le\\\n\\sup_{f\\in C}\\|Qf-z\\|_Z\n\\qquad(\\forall z\\in Z)\\,?\n$$",
+      "title": "Foucart 与 Liao 关于线性像切比雪夫中心的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142643-2826-FoucartLiaoChebyshevCentersOfLinearImages",
+  "review_scope": {
+    "boundary_cases": "The norm bounds are weak, the common bound is positive, and either weight may be zero. Multiple optimizing triples are allowed. A minimizing regularizer can have different representatives with the same output image.",
+    "correspondence": {
+      "conclusion": "The image of any corresponding regularization minimizer has worst-case output distance no greater than that of any competing point in the output space.",
+      "correspondence": "Orthonormal coordinates preserve all norms. The quadratic forms encode semidefinite order, and comparison with every enclosing radius expresses minimization of the supremal distance.",
+      "definitions": "Section Two supplies the local minimax definition. Theorem Two supplies the semidefinite constraints, objective and regularizer, specialized using the common bound in Equation Twenty-Five.",
+      "hypotheses": "The source and output spaces are finite-dimensional real Hilbert spaces. The model and observation have trivial common kernel, the shared error bound is positive, and the observation is consistent.",
+      "reviewer": "site-review-tH6GqT_RsZDZlh7Kq2L6DoFS5cdx2zdarWOyl_FpZ_U",
+      "scope": "The broader question seeks the Chebyshev center for a nonidentity quantity of interest. The frozen proposition covers the independently stated exactness guess that follows it.",
+      "source_statement": "The explicit guess in Question Three, on page thirteen of the first preprint, identifies the real Chebyshev center with the image of the regularizer obtained from Theorem Two."
+    },
+    "dependencies": "The statement uses Mathlib’s real Euclidean spaces, norms and linear maps. The positive semidefinite conditions and the consistency and minimization predicates are expressed directly.",
+    "domains": "The source, observation and output dimensions range independently over natural numbers. The observation lies in its Euclidean data space, and center comparisons range over the whole real Euclidean output space.",
+    "nonvacuity": "The target is conditional on attainment as the conjecture refers to a returned solution. There are admissible attained instances, for example the real line with unit bound, identity model, zero observations and negative identity quantity.",
+    "preparer": "site-publication-dc06c5fbd6bcb95516f2221ba0076dec8b27495a",
+    "reviewer": "site-review-tH6GqT_RsZDZlh7Kq2L6DoFS5cdx2zdarWOyl_FpZ_U",
+    "source_sha256": "861286e6c221a514cc0d64ee63942b7998e1a3a9f97e63dd073ceea7b8c666f5",
+    "target_digest": "5d46ddb575d541239fc8feb96e59c80ad2d93f29c54304e8f53e7afbb94b421d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simon Foucart",
+      "Chunyang Liao"
+    ],
+    "locator": "Preprint Section Five, Question Three and Equation Twenty-Five, page thirteen. See Theorem Two and Equations Twelve through Fourteen on pages six and seven for the semidefinite program and candidate.",
+    "path": "README.md",
+    "prior_credit": "Foucart and Liao pose the real linear-image conjecture and prove the relaxation bound. They credit Beck and Eldar for the earlier full-estimation approach and explain the complex linear-image case by exactness of the S-procedure.",
+    "revision": "dc06c5fbd6bcb95516f2221ba0076dec8b27495a",
+    "sha256": "861286e6c221a514cc0d64ee63942b7998e1a3a9f97e63dd073ceea7b8c666f5"
+  },
+  "source_digest": "861286e6c221a514cc0d64ee63942b7998e1a3a9f97e63dd073ceea7b8c666f5",
+  "sources": {
+    "README.md": {
+      "sha256": "861286e6c221a514cc0d64ee63942b7998e1a3a9f97e63dd073ceea7b8c666f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m k : ℕ),\n    let H := EuclideanSpace ℝ (Fin n)\n    let Y := EuclideanSpace ℝ (Fin m)\n    let Z := EuclideanSpace ℝ (Fin k)\n    ∀ (P : H →ₗ[ℝ] H) (Λ : H →ₗ[ℝ] Y) (Q : H →ₗ[ℝ] Z)\n      (y : Y) (ε : ℝ),\n      (∀ h : n = k,\n        Q ≠ cast (congrArg (fun j : ℕ => H →ₗ[ℝ] EuclideanSpace ℝ (Fin j)) h)\n          (LinearMap.id : H →ₗ[ℝ] H)) →\n      0 < ε →\n      (∀ u : H, P u = 0 → Λ u = 0 → u = 0) →\n      let C : Set H := {f | ‖P f‖ ≤ ε ∧ ‖y - Λ f‖ ≤ ε}\n      C.Nonempty →\n      let sdpFeasible : ℝ → ℝ → ℝ → Prop := fun c d t =>\n        0 ≤ c ∧ 0 ≤ d ∧\n          (∀ h : H, ‖Q h‖ ^ 2 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h‖ ^ 2) ∧\n          (∀ (h : H) (s : ℝ),\n            0 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h + s • y‖ ^ 2 +\n              (t - d * ‖y‖ ^ 2) * s ^ 2)\n      let sdpObjective : ℝ → ℝ → ℝ → ℝ := fun c d t =>\n        c * ε ^ 2 + d * (ε ^ 2 - ‖y‖ ^ 2) + t\n      ∀ (c d t : ℝ),\n        sdpFeasible c d t →\n        (∀ c₀ d₀ t₀, sdpFeasible c₀ d₀ t₀ →\n          sdpObjective c d t ≤ sdpObjective c₀ d₀ t₀) →\n        ∀ f₀ : H,\n          (∀ f : H, c * ‖P f₀‖ ^ 2 + d * ‖y - Λ f₀‖ ^ 2 ≤\n            c * ‖P f‖ ^ 2 + d * ‖y - Λ f‖ ^ 2) →\n          ∀ (z : Z) (r : ℝ),\n            (∀ f ∈ C, ‖Q f - z‖ ≤ r) →\n            ∀ f ∈ C, ‖Q f - Q f₀‖ ≤ r\n",
+    "state": "preparing",
+    "target_digest": "5d46ddb575d541239fc8feb96e59c80ad2d93f29c54304e8f53e7afbb94b421d"
+  },
+  "target_id": "proposition"
+}
